@@ -11,13 +11,34 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 
 
+def nom_installateur() -> str:
+    if sys.platform == "win32":
+        return "installer.bat"
+    if sys.platform == "darwin":
+        return "installer.command"
+    return "installer.sh"
+
+
 def python_du_projet() -> Path:
     windows = RACINE / ".venv" / "Scripts" / "python.exe"
     unix = RACINE / ".venv" / "bin" / "python"
     python = windows if windows.is_file() else unix
     if not python.is_file():
-        raise SystemExit("L'installation Python du dossier est incomplète. Relancez installer.bat.")
+        raise SystemExit(
+            "L'installation Python du dossier est incomplète. Relancez " + nom_installateur() + "."
+        )
     return python
+
+
+def chemin_claude() -> Path | None:
+    if sys.platform == "win32":
+        appdata = os.environ.get("APPDATA", "")
+        if not appdata:
+            return None
+        return Path(appdata) / "Claude" / "claude_desktop_config.json"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"
+    return Path.home() / ".config" / "Claude" / "claude_desktop_config.json"
 
 
 def bloc_serveur() -> dict:
@@ -62,7 +83,7 @@ def preparer_identifiants(chemin: Path) -> None:
     identifiant = input("Identifiant : ").strip()
     mot_de_passe = getpass.getpass("Mot de passe (il ne s'affiche pas) : ")
     if not identifiant or not mot_de_passe:
-        print("Identifiant ou mot de passe vide. Relancez installer.bat pour réessayer.")
+        print("Identifiant ou mot de passe vide. Relancez " + nom_installateur() + " pour réessayer.")
         return
     ecrire(chemin, {"identifiant": identifiant, "motdepasse": mot_de_passe})
     print(f"Identifiants enregistrés : {chemin}")
@@ -85,9 +106,8 @@ def main() -> None:
         ecrire(cursor, config)
         print(f"Configuration Cursor et Grok Build créée : {cursor}")
 
-    appdata = os.environ.get("APPDATA", "")
-    if appdata:
-        claude = Path(appdata) / "Claude" / "claude_desktop_config.json"
+    claude = chemin_claude()
+    if claude is not None:
         if claude.exists():
             print(f"Claude a déjà une configuration : {claude}")
             print("Ouvrez ce fichier et ajoutez-y ecole-directe, comme expliqué dans le README.")

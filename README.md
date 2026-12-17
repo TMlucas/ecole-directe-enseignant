@@ -91,7 +91,7 @@ Lisez toujours le résumé avant de dire oui. Un oui enregistre les données sur
 
 ## Ce qu'il vous faut
 
-- un ordinateur Windows 10 ou Windows 11 ;
+- un ordinateur Windows 10 ou 11, un Mac, ou un Linux dérivé de Debian (Debian, Ubuntu, Linux Mint) ou d'Arch (Arch, Manjaro) ;
 - le compte **enseignant** que vous utilisez déjà sur École Directe ;
 - une application installée sur l'ordinateur : Claude, Cursor, ChatGPT, Mistral Vibe, Grok Build ou Gemini CLI.
 
@@ -99,15 +99,44 @@ Un compte famille ou élève ne convient pas.
 
 ## 1. Installer Python
 
-Python est le langage qui fait tourner le programme. Vous ne l'écrirez pas.
+Python est le langage qui fait tourner le programme. Vous ne l'écrirez pas. Il faut la version **3.11** ou une version plus récente.
+
+### Windows
 
 1. Ouvrez [python.org/downloads](https://www.python.org/downloads/).
-2. Téléchargez **Python 3.11** ou une version plus récente.
+2. Téléchargez Python 3.11 ou une version plus récente.
 3. Lancez l'installeur.
 4. Sur le premier écran, cochez **Add python.exe to PATH**.
 5. Cliquez ensuite sur **Install Now**.
 
-Fermez l'installeur quand il affiche que l'installation est terminée.
+### Mac
+
+1. Ouvrez [python.org/downloads](https://www.python.org/downloads/).
+2. Téléchargez Python 3.11 ou une version plus récente pour macOS.
+3. Ouvrez le fichier `.pkg` et suivez les étapes jusqu'au bout.
+
+Le Python déjà présent sur certains Mac est trop ancien. Le fichier téléchargé depuis le site le remplace pour ce programme.
+
+### Linux dérivé de Debian
+
+Debian, Ubuntu, Linux Mint et les systèmes proches utilisent les mêmes commandes. Ouvrez un terminal et lancez :
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip
+```
+
+Ubuntu 22.04 ne fournit que Python 3.10, qui est trop ancien. Installez alors Python 3.11 ou plus récent depuis [python.org/downloads](https://www.python.org/downloads/), ou utilisez une version plus récente d'Ubuntu.
+
+### Linux dérivé d'Arch
+
+Arch, Manjaro et les systèmes proches utilisent cette commande :
+
+```bash
+sudo pacman -S --needed python
+```
+
+Le mot de passe demandé par `sudo` est celui de votre session sur l'ordinateur. Il ne s'affiche pas pendant la frappe.
 
 ## 2. Télécharger ce programme
 
@@ -116,16 +145,35 @@ Fermez l'installeur quand il affiche que l'installation est terminée.
 3. Ouvrez le fichier téléchargé.
 4. Copiez le dossier qu'il contient vers un endroit stable, par exemple `Documents\ecole-directe`.
 
-Gardez ce dossier. Si vous le déplacez plus tard, relancez `installer.bat` : il réécrit les chemins.
+Gardez ce dossier. Si vous le déplacez plus tard, relancez le fichier d'installation : il réécrit les chemins.
 
 ## 3. Lancer l'installation
 
+Le fichier d'installation prépare le programme et demande vos identifiants École Directe. Il ne les envoie pas sur Internet. Laissez la fenêtre ouverte jusqu'à la fin. La première fois, cela peut prendre quelques minutes.
+
+### Windows
+
 1. Ouvrez le dossier copié.
 2. Double-cliquez sur **installer.bat**.
-3. Si Windows affiche un avertissement, choisissez **Informations complémentaires**, puis **Exécuter quand même**. Ce fichier installe le programme sur votre ordinateur. Il n'envoie pas vos identifiants sur Internet.
-4. Laissez la fenêtre ouverte jusqu'à la fin. La première fois, cela peut prendre quelques minutes.
+3. Si Windows affiche un avertissement, choisissez **Informations complémentaires**, puis **Exécuter quand même**.
 
-Si la fenêtre dit que Python est introuvable, recommencez l'étape 1 en vérifiant la case **Add python.exe to PATH**, puis relancez `installer.bat`.
+### Mac
+
+1. Ouvrez le dossier copié.
+2. Double-cliquez sur **installer.command**.
+3. Si le Mac refuse d'ouvrir le fichier, faites un clic droit dessus, choisissez **Ouvrir**, puis **Ouvrir** à nouveau.
+
+### Linux
+
+1. Ouvrez le dossier copié.
+2. Clic droit dans le dossier, puis **Ouvrir dans un terminal**. Le libellé peut être **Open in Terminal**.
+3. Tapez la commande suivante, puis appuyez sur Entrée :
+
+```bash
+bash installer.sh
+```
+
+Si la fenêtre dit que Python est introuvable, recommencez l'étape 1, puis relancez ce fichier.
 
 ## 4. Indiquer vos identifiants
 
@@ -139,15 +187,11 @@ Si le fichier existe déjà, l'installation n'y touche pas.
 
 Pour le retrouver plus tard :
 
-1. Ouvrez l'Explorateur de fichiers.
-2. Cliquez dans la barre d'adresse en haut.
-3. Collez ceci, puis appuyez sur Entrée :
+- Windows : ouvrez l'Explorateur, cliquez dans la barre d'adresse, collez `%USERPROFILE%\.ecoledirecte-enseignant`, puis appuyez sur Entrée.
+- Mac : dans le Finder, menu **Aller**, puis **Aller au dossier**, collez `~/.ecoledirecte-enseignant`.
+- Linux : dans le gestionnaire de fichiers, collez `~/.ecoledirecte-enseignant` dans la barre d'adresse. Si le dossier n'apparaît pas, les dossiers dont le nom commence par un point sont masqués : appuyez sur `Ctrl`+`H`.
 
-```text
-%USERPROFILE%\.ecoledirecte-enseignant
-```
-
-Le fichier s'appelle `credentials.json`. Pour changer le mot de passe, ouvrez-le avec le Bloc-notes. Gardez les guillemets. Le fichier ressemble à ceci, avec vos vraies valeurs à la place :
+Le fichier s'appelle `credentials.json`. Pour changer le mot de passe, ouvrez-le avec un éditeur de texte. Gardez les guillemets. Le fichier ressemble à ceci, avec vos vraies valeurs à la place :
 
 ```json
 {
@@ -174,21 +218,23 @@ L'installation prépare les fichiers de branchement avec les bons chemins de vot
 | `configuration-grok.toml` | Grok en ligne de commande |
 | `configuration-gemini.json` | Gemini CLI |
 
-Si l'installation dit qu'un fichier existe déjà, elle ne le remplace pas. Ouvrez-le avec le Bloc-notes et ajoutez le bloc du fichier correspondant, à la fin, sans effacer le reste.
+Si l'installation dit qu'un fichier existe déjà, elle ne le remplace pas. Ouvrez-le avec un éditeur de texte et ajoutez le bloc du fichier correspondant, à la fin, sans effacer le reste.
+
+Sur Mac et Linux, un chemin qui commence par `~` désigne votre dossier personnel. Sur Windows, le même dossier s'écrit `%USERPROFILE%`.
 
 ### Claude
 
-1. Installez Claude pour Windows depuis [claude.ai/download](https://claude.ai/download), puis ouvrez-le une fois et fermez-le.
-2. Si l'installation a indiqué que Claude avait déjà une configuration, ouvrez l'Explorateur et collez ceci dans la barre d'adresse :
+1. Installez Claude pour ordinateur depuis [claude.ai/download](https://claude.ai/download), puis ouvrez-le une fois et fermez-le. L'application existe pour Windows et Mac. Sur Linux, utilisez la version proposée pour votre système si elle est disponible.
+2. Si l'installation a indiqué que Claude avait déjà une configuration, ouvrez le dossier qui correspond à votre ordinateur :
 
-```text
-%APPDATA%\Claude
-```
+- Windows : collez `%APPDATA%\Claude` dans la barre d'adresse de l'Explorateur.
+- Mac : dans le Finder, **Aller**, **Aller au dossier**, puis collez `~/Library/Application Support/Claude`.
+- Linux : collez `~/.config/Claude` dans la barre d'adresse.
 
-3. Ouvrez `claude_desktop_config.json` avec le Bloc-notes.
+3. Ouvrez `claude_desktop_config.json` avec un éditeur de texte.
 4. Vous devez y voir un groupe nommé `mcpServers`. Ajoutez `ecole-directe` à l'intérieur, en copiant le bloc du même nom depuis `configuration-mcp.json`.
 5. Enregistrez le fichier.
-6. Fermez Claude complètement, y compris son icône près de l'horloge, en bas à droite de l'écran. Rouvrez-le.
+6. Fermez Claude complètement, y compris son icône près de l'horloge, puis rouvrez-le.
 
 Si le fichier de Claude n'existait pas, l'installation l'a créé. Fermez simplement Claude et rouvrez-le.
 
@@ -200,7 +246,7 @@ Si le fichier de Claude n'existait pas, l'installation l'a créé. Fermez simple
 
 ### ChatGPT
 
-Utilisez l'application ChatGPT pour Windows, pas le site chatgpt.com. Selon l'abonnement, le menu peut être absent.
+Utilisez l'application ChatGPT pour Windows ou Mac, pas le site chatgpt.com. Selon l'abonnement, le menu peut être absent. Sur Linux, cette application n'est en général pas proposée : ChatGPT sur le site ne peut pas démarrer le programme.
 
 1. Installez l'application ChatGPT et ouvrez-la.
 2. Ouvrez **Settings**, puis **MCP servers**.
@@ -225,14 +271,14 @@ S'il existait déjà, collez-y tout le contenu de `configuration-chatgpt.toml`, 
 
 Le site chat.mistral.ai demande une adresse internet. Sur l'ordinateur, l'application qui sait démarrer ce programme s'appelle **Vibe**.
 
-1. Installez Vibe en suivant [la page d'installation Mistral](https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli). Sur Windows, cela passe par une fenêtre PowerShell.
+1. Installez Vibe en suivant [la page d'installation Mistral](https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli). Sur Windows, cela passe par PowerShell. Sur Mac et Linux, la même page donne une commande de terminal.
 2. Ouvrez l'Explorateur et collez ceci dans la barre d'adresse :
 
 ```text
 %USERPROFILE%\.vibe
 ```
 
-3. Ouvrez `config.toml` avec le Bloc-notes. Si l'installation vient de le créer, il est déjà rempli.
+3. Ouvrez `config.toml` avec un éditeur de texte. Si l'installation vient de le créer, il est déjà rempli.
 4. S'il contenait déjà autre chose, collez à la fin tout le contenu de `configuration-mistral.toml`.
 5. Enregistrez, fermez Vibe s'il était ouvert, puis relancez `vibe`.
 6. Dans Vibe, tapez `/mcp`. Le nom `ecole-directe` doit apparaître.
@@ -329,7 +375,7 @@ Même réflexe pour les notes, les appréciations, l'appel et les messages.
 ## Problèmes fréquents
 
 **Python est introuvable.**  
-Réinstallez Python en cochant **Add python.exe to PATH**. Fermez la fenêtre d'installation, puis relancez `installer.bat`.
+Recommencez l'étape 1, puis relancez `installer.bat` sous Windows, `installer.command` sur Mac, ou `bash installer.sh` sous Linux.
 
 **L'assistant dit que les identifiants sont absents.**  
 Refaites l'étape 4. Le fichier doit s'appeler exactement `credentials.json` et contenir `identifiant` et `motdepasse`.
@@ -338,7 +384,7 @@ Refaites l'étape 4. Le fichier doit s'appeler exactement `credentials.json` et 
 Vérifiez l'identifiant et le mot de passe en vous connectant sur le site. Puis corrigez le fichier et reposez la question.
 
 **L'assistant ne voit pas École Directe.**  
-Fermez complètement l'application, y compris son icône près de l'horloge, puis rouvrez-la. Vérifiez le fichier de configuration de l'étape 5 : il doit contenir le chemin de `python.exe`, les arguments `-m` et `ed_mcp`, et le dossier du programme. Dans ChatGPT, Mistral Vibe ou Gemini CLI, tapez `/mcp` pour voir si `ecole-directe` est listé.
+Fermez complètement l'application, y compris son icône près de l'horloge, puis rouvrez-la. Vérifiez le fichier de configuration de l'étape 5 : il doit contenir le chemin de Python, les arguments `-m` et `ed_mcp`, et le dossier du programme. Dans ChatGPT, Mistral Vibe ou Gemini CLI, tapez `/mcp` pour voir si `ecole-directe` est listé.
 
 **Deux heures de la même matière le même jour.**  
 Précisez l'heure dans votre demande, par exemple « le lundi 4 janvier, de 8 h 55 à 10 h 40 ». Sans l'heure, le programme peut refuser d'écrire pour éviter de modifier le mauvais cours.
@@ -347,7 +393,7 @@ Précisez l'heure dans votre demande, par exemple « le lundi 4 janvier, de 8 h 
 Modifiez `motdepasse` dans `credentials.json`, enregistrez, puis reposez votre question.
 
 **Vous avez déplacé le dossier du programme.**  
-Relancez `installer.bat`. Il met à jour la configuration avec le nouvel emplacement.
+Relancez le fichier d'installation. Il met à jour la configuration avec le nouvel emplacement.
 
 ## Limites
 
@@ -361,42 +407,26 @@ Relancez `installer.bat`. Il met à jour la configuration avec le nouvel emplace
 
 1. Téléchargez à nouveau le ZIP depuis GitHub.
 2. Copiez les fichiers dans **le même dossier** qu'avant, en remplaçant les anciens.
-3. Double-cliquez sur `installer.bat`.
+3. Relancez `installer.bat` sous Windows, `installer.command` sur Mac, ou `bash installer.sh` sous Linux.
 
 Le fichier de vos identifiants est en dehors de ce dossier. La mise à jour ne l'efface pas.
-
-## Sur un Mac
-
-Le double-clic de `installer.bat` concerne Windows. Sur un Mac, ouvrez le Terminal dans le dossier du programme et lancez :
-
-```bash
-python3 -m venv .venv
-./.venv/bin/python -m pip install -r requirements.txt
-./.venv/bin/python scripts/preparer.py
-```
-
-Les mêmes fichiers de configuration sont créés dans le dossier du programme. Sur un Mac, les destinations sont :
-
-- Claude : `~/Library/Application Support/Claude/claude_desktop_config.json`
-- ChatGPT : `~/.codex/config.toml`
-- Mistral Vibe : `~/.vibe/config.toml`
-- Grok : `~/.grok/config.toml`
-- Gemini CLI : `~/.gemini/settings.json`
-
-Le fichier des identifiants est dans votre dossier personnel : `.ecoledirecte-enseignant/credentials.json`.
 
 ## Pour vérifier l'installation dans une fenêtre de commandes
 
 Ces commandes sont facultatives. Dans le dossier du programme :
 
+Sous Windows :
+
 ```text
 .\.venv\Scripts\python.exe edt.py
 ```
 
-Cette commande affiche l'emploi du temps de la semaine. Elle sert à vérifier la connexion sans ouvrir d'assistant.
+Sur Mac et Linux :
 
 ```text
-.\.venv\Scripts\python.exe -m unittest tests.test_ed_mcp
+.venv/bin/python edt.py
 ```
 
-Cette commande lance les tests automatiques. Elle ne se connecte pas à votre compte.
+Cette commande affiche l'emploi du temps de la semaine. Elle sert à vérifier la connexion sans ouvrir d'assistant.
+
+Les tests automatiques, qui ne se connectent pas à votre compte, se lancent de la même façon en remplaçant `edt.py` par `-m unittest tests.test_ed_mcp`.
