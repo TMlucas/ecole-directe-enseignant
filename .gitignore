@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+credentials.json
+session.json
+pending.json
+fixtures/*.json
+captures/
+*.har
+.env
+_js/
+_probe_*.py
+.cursor/mcp.json
+configuration-mcp.json
