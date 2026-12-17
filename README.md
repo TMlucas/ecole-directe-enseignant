@@ -1,12 +1,29 @@
 # École Directe pour les enseignants
 
-Ce programme permet à [Claude](https://claude.ai/download) ou à [Cursor](https://cursor.com) de consulter votre espace enseignant École Directe, et d'y écrire lorsque vous le demandez.
+Ce programme permet à Claude, Cursor, ChatGPT, Mistral, Grok ou Gemini de consulter votre espace enseignant École Directe, et d'y écrire lorsque vous le demandez.
 
 Vous posez vos questions en français, comme à un collègue. Par exemple : « Donne-moi l'emploi du temps de la semaine » ou « Quelles sont les notes de la seconde 3 en physique-chimie ? »
 
 Le programme parle à **votre vrai compte**, le même que sur [ecoledirecte.com](https://www.ecoledirecte.com). Une note enregistrée, un message envoyé, un appel validé ou un devoir ajouté au cahier de textes apparaît sur le site.
 
 Ce n'est pas un outil officiel d'École Directe. Si le site change, une mise à jour du programme peut être nécessaire.
+
+## Le principe : un MCP
+
+Ce programme est un **MCP**. Ces trois lettres viennent de l'anglais *Model Context Protocol*. C'est une prise commune : le même outil peut se brancher sur plusieurs assistants, comme un même câble sur plusieurs appareils.
+
+Voici ce qui se passe quand vous posez une question :
+
+1. Vous écrivez à l'assistant, par exemple « Donne-moi l'emploi du temps de la semaine ».
+2. L'assistant ne connaît pas École Directe. Il démarre ce programme sur **votre** ordinateur.
+3. Le programme lit vos identifiants dans un fichier qui reste chez vous, demande l'information à École Directe, puis la rend à l'assistant.
+4. L'assistant vous répond en français.
+
+Le mot de passe ne passe pas dans la conversation. Les réponses, elles, sont lues par l'assistant : un emploi du temps, des notes ou un message renvoyé par le programme est traité comme un texte que vous auriez collé dans le chat.
+
+Ouvrez **une seule** de ces applications à la fois avec ce compte. Deux applications ouvertes ensemble se déconnectent l'une l'autre.
+
+Les sites [chatgpt.com](https://chatgpt.com), [gemini.google.com](https://gemini.google.com), [grok.com](https://grok.com) et [chat.mistral.ai](https://chat.mistral.ai) ne peuvent pas démarrer un programme sur votre ordinateur. Ils demandent une adresse internet. Ce programme n'est pas mis en ligne, pour que le compte enseignant reste sur la machine. Les démarches ci-dessous utilisent l'application installée sur l'ordinateur.
 
 ## Ce que vous pouvez lui demander
 
@@ -33,7 +50,7 @@ Lisez toujours le résumé avant de dire oui. Un oui enregistre les données sur
 
 - un ordinateur Windows 10 ou Windows 11 ;
 - le compte **enseignant** que vous utilisez déjà sur École Directe ;
-- Claude (application pour ordinateur) ou Cursor.
+- une application installée sur l'ordinateur : Claude, Cursor, ChatGPT, Mistral Vibe, Grok Build ou Gemini CLI.
 
 Un compte famille ou élève ne convient pas.
 
@@ -56,7 +73,7 @@ Fermez l'installeur quand il affiche que l'installation est terminée.
 3. Ouvrez le fichier téléchargé.
 4. Copiez le dossier qu'il contient vers un endroit stable, par exemple `Documents\ecole-directe`.
 
-Gardez ce dossier. Si vous le déplacez plus tard, il faudra refaire l'étape 5.
+Gardez ce dossier. Si vous le déplacez plus tard, relancez `installer.bat` : il réécrit les chemins.
 
 ## 3. Lancer l'installation
 
@@ -98,15 +115,23 @@ Le fichier s'appelle `credentials.json`. Pour changer le mot de passe, ouvrez-le
 
 Après une première connexion réussie, une ligne supplémentaire peut apparaître. Laissez-la : elle évite de redemander le code de vérification à chaque fois.
 
-N'envoyez jamais ce fichier par mail, par clé USB partagée, ni dans une conversation avec Claude ou Cursor. Ne le placez pas dans le dossier du programme.
+N'envoyez jamais ce fichier par mail, par clé USB partagée, ni dans une conversation avec un assistant. Ne le placez pas dans le dossier du programme.
 
 Si votre mot de passe contient un guillemet `"` ou une barre `\`, dites-le à la personne qui vous a transmis le programme avant de modifier le fichier à la main.
 
-## 5. Brancher Claude ou Cursor
+## 5. Brancher l'assistant
 
-L'installation écrit la configuration toute seule quand Claude ou Cursor n'en a pas encore. Vous pouvez alors passer à l'étape 6.
+L'installation prépare les fichiers de branchement avec les bons chemins de votre ordinateur. Choisissez **un** assistant ci-dessous. Les copies à coller se trouvent dans le dossier du programme :
 
-Une copie lisible est aussi créée dans le dossier du programme : `configuration-mcp.json`.
+| Fichier | Assistant |
+| --- | --- |
+| `configuration-mcp.json` | Claude, Cursor, Grok Build |
+| `configuration-chatgpt.toml` | ChatGPT |
+| `configuration-mistral.toml` | Mistral Vibe |
+| `configuration-grok.toml` | Grok en ligne de commande |
+| `configuration-gemini.json` | Gemini CLI |
+
+Si l'installation dit qu'un fichier existe déjà, elle ne le remplace pas. Ouvrez-le avec le Bloc-notes et ajoutez le bloc du fichier correspondant, à la fin, sans effacer le reste.
 
 ### Claude
 
@@ -126,11 +151,85 @@ Si le fichier de Claude n'existait pas, l'installation l'a créé. Fermez simple
 
 ### Cursor
 
-1. Installez Cursor, puis ouvrez le dossier du programme avec **File**, puis **Open Folder**.
-2. Si l'installation a créé la configuration, elle est déjà dans ce dossier.
+1. Installez [Cursor](https://cursor.com), puis ouvrez le dossier du programme avec **File**, puis **Open Folder**.
+2. Si l'installation a créé la configuration, elle est déjà dans ce dossier, dans `.cursor\mcp.json`.
 3. Fermez Cursor et rouvrez-le.
 
-Utilisez **soit Claude, soit Cursor** avec ce compte. Les deux en même temps se déconnectent l'un l'autre.
+### ChatGPT
+
+Utilisez l'application ChatGPT pour Windows, pas le site chatgpt.com. Selon l'abonnement, le menu peut être absent.
+
+1. Installez l'application ChatGPT et ouvrez-la.
+2. Ouvrez **Settings**, puis **MCP servers**.
+3. Choisissez **Add server**.
+4. Nom : `ecole-directe`. Type : **STDIO**.
+5. Dans **Command**, collez le chemin de `python.exe` indiqué dans `configuration-chatgpt.toml`, après `command =`.
+6. Dans les arguments, mettez deux lignes : `-m` puis `ed_mcp`.
+7. Dans le dossier de travail, collez le chemin indiqué après `cwd =`.
+8. Enregistrez, puis choisissez **Restart**.
+
+Dans la zone de message, tapez `/mcp`. Le nom `ecole-directe` doit apparaître.
+
+La même configuration est le fichier suivant. L'installation le crée s'il n'existe pas encore :
+
+```text
+%USERPROFILE%\.codex\config.toml
+```
+
+S'il existait déjà, collez-y tout le contenu de `configuration-chatgpt.toml`, enregistrez, puis fermez et rouvrez ChatGPT.
+
+### Mistral
+
+Le site chat.mistral.ai demande une adresse internet. Sur l'ordinateur, l'application qui sait démarrer ce programme s'appelle **Vibe**.
+
+1. Installez Vibe en suivant [la page d'installation Mistral](https://docs.mistral.ai/getting-started/quickstarts/vibe-code/install-cli). Sur Windows, cela passe par une fenêtre PowerShell.
+2. Ouvrez l'Explorateur et collez ceci dans la barre d'adresse :
+
+```text
+%USERPROFILE%\.vibe
+```
+
+3. Ouvrez `config.toml` avec le Bloc-notes. Si l'installation vient de le créer, il est déjà rempli.
+4. S'il contenait déjà autre chose, collez à la fin tout le contenu de `configuration-mistral.toml`.
+5. Enregistrez, fermez Vibe s'il était ouvert, puis relancez `vibe`.
+6. Dans Vibe, tapez `/mcp`. Le nom `ecole-directe` doit apparaître.
+
+### Grok
+
+Deux produits portent le nom Grok.
+
+**Grok Build**, l'application sur l'ordinateur, se branche comme Cursor.
+
+1. Installez Grok Build depuis [sa page de téléchargement](https://docs.grok.com/build/agents-window/help/getting-started/install).
+2. Ouvrez le dossier du programme avec **File**, puis **Open Folder**.
+3. La configuration est le fichier `.cursor\mcp.json`, le même que pour Cursor. S'il manque, copiez `configuration-mcp.json` à cet emplacement.
+4. Fermez Grok Build et rouvrez-le.
+
+**La commande `grok`**, dans une fenêtre de commandes, lit un autre fichier. L'installation le crée s'il n'existe pas :
+
+```text
+%USERPROFILE%\.grok\config.toml
+```
+
+S'il existait déjà, collez-y le contenu de `configuration-grok.toml`. Fermez la commande `grok`, puis relancez-la dans le dossier du programme.
+
+Le site grok.com ne peut pas démarrer ce programme. Il demande une adresse publique. Ne la créez pas : elle rendrait le compte École Directe accessible depuis internet.
+
+### Gemini
+
+Le site gemini.google.com et l'application mobile demandent aussi une adresse internet. Pour garder le compte sur l'ordinateur, utilisez **Gemini CLI**, le Gemini de la fenêtre de commandes.
+
+1. Installez [Gemini CLI](https://google-gemini.github.io/gemini-cli/docs/get-started/).
+2. Ouvrez l'Explorateur et collez ceci dans la barre d'adresse :
+
+```text
+%USERPROFILE%\.gemini
+```
+
+3. Ouvrez `settings.json`. S'il vient d'être créé par l'installation, il est déjà rempli.
+4. S'il contenait déjà d'autres réglages, ajoutez le groupe `ecole-directe` qui se trouve dans `configuration-gemini.json`, à l'intérieur de `mcpServers`, sans effacer le reste.
+5. Enregistrez, puis lancez `gemini` dans le dossier du programme.
+6. À la première question, Gemini peut demander confirmation avant d'utiliser l'outil. Lisez le résumé, puis acceptez seulement si la demande est la bonne.
 
 ## 6. Première question
 
@@ -195,8 +294,8 @@ Refaites l'étape 4. Le fichier doit s'appeler exactement `credentials.json` et 
 **L'assistant dit que la connexion a échoué.**  
 Vérifiez l'identifiant et le mot de passe en vous connectant sur le site. Puis corrigez le fichier et reposez la question.
 
-**Claude ou Cursor ne voit pas École Directe.**  
-Fermez complètement l'application, y compris l'icône près de l'horloge, puis rouvrez-la. Vérifiez que `configuration-mcp.json` contient trois informations : l'emplacement de `python.exe`, l'argument `-m`, `ed_mcp`, et le dossier du programme.
+**L'assistant ne voit pas École Directe.**  
+Fermez complètement l'application, y compris son icône près de l'horloge, puis rouvrez-la. Vérifiez le fichier de configuration de l'étape 5 : il doit contenir le chemin de `python.exe`, les arguments `-m` et `ed_mcp`, et le dossier du programme. Dans ChatGPT, Mistral Vibe ou Gemini CLI, tapez `/mcp` pour voir si `ecole-directe` est listé.
 
 **Deux heures de la même matière le même jour.**  
 Précisez l'heure dans votre demande, par exemple « le lundi 4 janvier, de 8 h 55 à 10 h 40 ». Sans l'heure, le programme peut refuser d'écrire pour éviter de modifier le mauvais cours.
@@ -233,11 +332,13 @@ python3 -m venv .venv
 ./.venv/bin/python scripts/preparer.py
 ```
 
-La configuration de Claude se trouve dans :
+Les mêmes fichiers de configuration sont créés dans le dossier du programme. Sur un Mac, les destinations sont :
 
-```text
-~/Library/Application Support/Claude/claude_desktop_config.json
-```
+- Claude : `~/Library/Application Support/Claude/claude_desktop_config.json`
+- ChatGPT : `~/.codex/config.toml`
+- Mistral Vibe : `~/.vibe/config.toml`
+- Grok : `~/.grok/config.toml`
+- Gemini CLI : `~/.gemini/settings.json`
 
 Le fichier des identifiants est dans votre dossier personnel : `.ecoledirecte-enseignant/credentials.json`.
 
@@ -249,7 +350,7 @@ Ces commandes sont facultatives. Dans le dossier du programme :
 .\.venv\Scripts\python.exe edt.py
 ```
 
-Cette commande affiche l'emploi du temps de la semaine. Elle sert à vérifier la connexion sans ouvrir Claude ni Cursor.
+Cette commande affiche l'emploi du temps de la semaine. Elle sert à vérifier la connexion sans ouvrir d'assistant.
 
 ```text
 .\.venv\Scripts\python.exe -m unittest tests.test_ed_mcp

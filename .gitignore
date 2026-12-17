@@ -14,3 +14,7 @@ _js/
 _probe_*.py
 .cursor/mcp.json
 configuration-mcp.json
+configuration-chatgpt.toml
+configuration-mistral.toml
+configuration-grok.toml
+configuration-gemini.json

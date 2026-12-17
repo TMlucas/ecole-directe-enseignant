@@ -1,4 +1,4 @@
-"""Crée le fichier d'identifiants s'il manque, puis la configuration Claude et Cursor."""
+"""Crée le fichier d'identifiants s'il manque, puis les configurations des assistants."""
 
 from __future__ import annotations
 
@@ -11,17 +11,39 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 
 
-def bloc_serveur() -> dict:
+def python_du_projet() -> Path:
     windows = RACINE / ".venv" / "Scripts" / "python.exe"
     unix = RACINE / ".venv" / "bin" / "python"
     python = windows if windows.is_file() else unix
     if not python.is_file():
         raise SystemExit("L'installation Python du dossier est incomplète. Relancez installer.bat.")
+    return python
+
+
+def bloc_serveur() -> dict:
     return {
-        "command": str(python),
+        "command": str(python_du_projet()),
         "args": ["-m", "ed_mcp"],
         "cwd": str(RACINE),
     }
+
+
+def texte_toml(valeur: str) -> str:
+    return "'" + valeur.replace("'", "''") + "'"
+
+
+def ecrire_texte(chemin: Path, contenu: str) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(contenu, encoding="utf-8")
+
+
+def poser_si_absent(destination: Path, contenu: str, copie: Path) -> None:
+    if destination.exists():
+        print(f"Déjà présent, non modifié : {destination}")
+        print(f"Ajoutez le bloc copié dans {copie}")
+        return
+    ecrire_texte(destination, contenu)
+    print(f"Configuration créée : {destination}")
 
 
 def ecrire(chemin: Path, contenu: dict) -> None:
@@ -51,16 +73,17 @@ def main() -> None:
     donnees.mkdir(exist_ok=True)
     preparer_identifiants(donnees / "credentials.json")
 
-    config = {"mcpServers": {"ecole-directe": bloc_serveur()}}
+    serveur = bloc_serveur()
+    config = {"mcpServers": {"ecole-directe": serveur}}
     copie = RACINE / "configuration-mcp.json"
     ecrire(copie, config)
 
     cursor = RACINE / ".cursor" / "mcp.json"
     if cursor.exists():
-        print(f"Cursor est déjà configuré : {cursor}")
+        print(f"Cursor ou Grok Build est déjà configuré : {cursor}")
     else:
         ecrire(cursor, config)
-        print(f"Configuration Cursor créée : {cursor}")
+        print(f"Configuration Cursor et Grok Build créée : {cursor}")
 
     appdata = os.environ.get("APPDATA", "")
     if appdata:
@@ -72,11 +95,70 @@ def main() -> None:
             ecrire(claude, config)
             print(f"Configuration Claude créée : {claude}")
 
+    python = texte_toml(str(python_du_projet()))
+    dossier = texte_toml(str(RACINE))
+    chatgpt = (
+        '[mcp_servers."ecole-directe"]\n'
+        f"command = {python}\n"
+        'args = ["-m", "ed_mcp"]\n'
+        f"cwd = {dossier}\n"
+        "\n"
+        '[mcp_servers."ecole-directe".env]\n'
+        f"PYTHONPATH = {dossier}\n"
+    )
+    mistral = (
+        "[[mcp_servers]]\n"
+        'name = "ecole-directe"\n'
+        'transport = "stdio"\n'
+        f"command = {python}\n"
+        'args = ["-m", "ed_mcp"]\n'
+        "startup_timeout_sec = 30\n"
+        "tool_timeout_sec = 120\n"
+        f"env = {{ PYTHONPATH = {dossier} }}\n"
+    )
+    grok = (
+        '[mcp_servers."ecole-directe"]\n'
+        f"command = {python}\n"
+        'args = ["-m", "ed_mcp"]\n'
+        "startup_timeout_sec = 30\n"
+        "\n"
+        '[mcp_servers."ecole-directe".env]\n'
+        f"PYTHONPATH = {dossier}\n"
+    )
+    gemini = {
+        "mcpServers": {
+            "ecole-directe": {
+                **serveur,
+                "env": {"PYTHONPATH": str(RACINE)},
+                "timeout": 120000,
+            }
+        }
+    }
+
+    copie_chatgpt = RACINE / "configuration-chatgpt.toml"
+    copie_mistral = RACINE / "configuration-mistral.toml"
+    copie_grok = RACINE / "configuration-grok.toml"
+    copie_gemini = RACINE / "configuration-gemini.json"
+    ecrire_texte(copie_chatgpt, chatgpt)
+    ecrire_texte(copie_mistral, mistral)
+    ecrire_texte(copie_grok, grok)
+    ecrire(copie_gemini, gemini)
+
     print()
-    print("Une copie de la configuration se trouve ici :")
+    poser_si_absent(Path.home() / ".codex" / "config.toml", chatgpt, copie_chatgpt)
+    poser_si_absent(Path.home() / ".vibe" / "config.toml", mistral, copie_mistral)
+    poser_si_absent(Path.home() / ".grok" / "config.toml", grok, copie_grok)
+    poser_si_absent(Path.home() / ".gemini" / "settings.json", json.dumps(gemini, ensure_ascii=False, indent=2) + "\n", copie_gemini)
+
+    print()
+    print("Les modèles à copier sont dans le dossier du programme :")
     print(copie)
+    print(copie_chatgpt)
+    print(copie_mistral)
+    print(copie_grok)
+    print(copie_gemini)
     print()
-    print("Fermez complètement Claude ou Cursor, puis rouvrez-le.")
+    print("Fermez complètement l'assistant, puis rouvrez-le.")
     print("Première phrase à essayer : Connecte-toi à École Directe et donne-moi l'emploi du temps de la semaine.")
 
 
