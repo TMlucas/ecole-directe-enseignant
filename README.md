@@ -8,6 +8,8 @@ Le programme parle à **votre vrai compte**, le même que sur [ecoledirecte.com]
 
 Ce n'est pas un outil officiel d'École Directe. Si le site change, une mise à jour du programme peut être nécessaire.
 
+Avant de l'utiliser avec des élèves, lisez l'[avertissement sur les données personnelles](#avertissement--données-des-élèves-et-rgpd).
+
 ## Le principe : un MCP
 
 Ce programme est un **MCP**. Ces trois lettres viennent de l'anglais *Model Context Protocol*. C'est une prise commune : le même outil peut se brancher sur plusieurs assistants, comme un même câble sur plusieurs appareils.
@@ -24,6 +26,47 @@ Le mot de passe ne passe pas dans la conversation. Les réponses, elles, sont lu
 Ouvrez **une seule** de ces applications à la fois avec ce compte. Deux applications ouvertes ensemble se déconnectent l'une l'autre.
 
 Les sites [chatgpt.com](https://chatgpt.com), [gemini.google.com](https://gemini.google.com), [grok.com](https://grok.com) et [chat.mistral.ai](https://chat.mistral.ai) ne peuvent pas démarrer un programme sur votre ordinateur. Ils demandent une adresse internet. Ce programme n'est pas mis en ligne, pour que le compte enseignant reste sur la machine. Les démarches ci-dessous utilisent l'application installée sur l'ordinateur.
+
+## Avertissement : données des élèves et RGPD
+
+Ce texte n'est pas un conseil juridique. Il résume les règles à connaître avant d'utiliser le programme avec de vraies informations d'élèves. Les textes de référence sont la [FAQ de la CNIL pour les enseignants](https://cnil.fr/fr/enseignant-usage-systeme-ia), la [FAQ de la CNIL pour les responsables de traitement](https://cnil.fr/fr/education-mise-en-place-systeme-ia) et le [cadre d'usage de l'IA en éducation](https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647) du ministère.
+
+### Quelles données partent vers l'assistant
+
+Le mot de passe École Directe reste dans un fichier de votre ordinateur. Il n'est pas écrit dans la conversation.
+
+En revanche, tout ce que le programme renvoie est lu par l'assistant, puis enregistré dans l'historique de discussion chez l'éditeur de cet assistant : Anthropic pour Claude, OpenAI pour ChatGPT, Mistral, xAI pour Grok, Google pour Gemini. Selon le service et vos réglages, ces données peuvent être stockées hors de l'Union européenne et réutilisées pour améliorer le modèle.
+
+Cela concerne des données personnelles, souvent celles de mineurs :
+
+- noms et prénoms des élèves ;
+- notes, moyennes, appréciations ;
+- absences, retards et dispenses ;
+- contenu du cahier de textes ;
+- messages des familles, d'autres enseignants ou de l'administration, et leurs pièces jointes.
+
+Une absence, une dispense ou un message de parent peut révéler une information de santé. Ce type d'information est particulièrement protégé. Évitez de faire résumer ce genre de message par l'assistant.
+
+### Qui décide de cet usage
+
+Dans le cadre de vos missions, vous n'êtes pas le responsable du traitement. La CNIL indique que cette responsabilité revient au directeur académique dans le premier degré, et au chef d'établissement dans le second degré.
+
+Avant d'interroger des données d'élèves avec cet outil, informez le directeur d'école ou le chef d'établissement. Le délégué à la protection des données de l'académie doit être associé. C'est à eux de vérifier la conformité, pas à ce programme. Une analyse d'impact est en principe nécessaire, parce que le traitement concerne des mineurs et un outil d'intelligence artificielle.
+
+Le ministère demande de renoncer aux IA grand public lorsque des données personnelles, confidentielles ou protégées par le droit d'auteur sont en jeu. Les noms, les notes et les messages des élèves entrent dans ce cas. L'usage décrit ici n'est donc pas anodin : il ne devrait pas être lancé seul, sur un compte personnel, sans accord de l'établissement.
+
+Si l'usage est retenu, les élèves et leurs parents doivent être informés que des données les concernant passent par un système d'IA. Leur consentement n'est en principe pas la base prévue pour une mission d'enseignement, mais ils peuvent s'opposer pour une raison liée à leur situation particulière. C'est le responsable de traitement qui répond à cette demande, avec le délégué à la protection des données.
+
+### Comment limiter les risques si l'établissement autorise l'usage
+
+- Dans le compte de l'assistant, désactivez l'historique des conversations s'il existe, et désactivez la réutilisation de vos discussions pour entraîner ou améliorer le modèle.
+- Demandez le minimum utile. Une classe et une tâche précise valent mieux que l'ensemble des notes, des messages ou des absences.
+- Ne laissez pas l'assistant décider d'une note, d'une appréciation, d'une sanction ou d'une absence. La CNIL rappelle que l'évaluation reste la vôtre. Lisez le résumé, puis n'acceptez l'enregistrement que s'il correspond exactement à votre décision.
+- Utilisez l'outil sur un ordinateur qui vous est réservé, avec un écran que d'autres personnes ne peuvent pas lire.
+- Effacez les conversations qui contiennent des données d'élèves une fois le travail terminé, et ne les transférez pas.
+- Ne demandez pas aux élèves de créer un compte chez ces services, ni de coller leurs propres informations dans un assistant grand public.
+
+Ce programme ne signe aucun contrat avec l'éditeur de l'assistant et ne remplace ni le registre des traitements de l'établissement, ni l'information due aux familles.
 
 ## Ce que vous pouvez lui demander
 
