@@ -47,6 +47,14 @@ Cela concerne des données personnelles, souvent celles de mineurs :
 
 Une absence, une dispense ou un message de parent peut révéler une information de santé. Ce type d'information est particulièrement protégé. Évitez de faire résumer ce genre de message par l'assistant.
 
+### Ce que je recommande
+
+Je recommande d'utiliser un modèle de langage qui tourne **en local** : sur votre ordinateur personnel, ou sur un serveur situé dans l'établissement. Les noms, les notes, les absences et les messages renvoyés par ce programme restent alors sur cette machine. Ils ne sont pas envoyés à Claude, ChatGPT, Mistral, Grok ou Gemini.
+
+C'est le choix que j'ai fait pour tester ce programme. Le branchement reste le même : seul l'assistant change. Un logiciel qui fait tourner un modèle sur l'ordinateur, ou un modèle mis à disposition par l'établissement, convient dès lors qu'il sait utiliser un MCP.
+
+Le programme contacte toujours École Directe, puisque c'est là que se trouvent les données. Ce qui change, c'est qu'aucune copie n'est transmise à un éditeur extérieur. Un modèle local ne dispense pas d'informer l'établissement : les données des élèves sont toujours lues par un outil.
+
 ### Qui décide de cet usage
 
 Dans le cadre de vos missions, vous n'êtes pas le responsable du traitement. La CNIL indique que cette responsabilité revient au directeur académique dans le premier degré, et au chef d'établissement dans le second degré.
@@ -59,7 +67,8 @@ Si l'usage est retenu, les élèves et leurs parents doivent être informés que
 
 ### Comment limiter les risques si l'établissement autorise l'usage
 
-- Dans le compte de l'assistant, désactivez l'historique des conversations s'il existe, et désactivez la réutilisation de vos discussions pour entraîner ou améliorer le modèle.
+- Préférez un modèle local, sur votre ordinateur ou sur un serveur de l'établissement, comme indiqué plus haut.
+- Si vous utilisez malgré tout un assistant en ligne, désactivez l'historique des conversations lorsqu'il existe, et désactivez la réutilisation de vos discussions pour entraîner ou améliorer le modèle.
 - Demandez le minimum utile. Une classe et une tâche précise valent mieux que l'ensemble des notes, des messages ou des absences.
 - Ne laissez pas l'assistant décider d'une note, d'une appréciation, d'une sanction ou d'une absence. La CNIL rappelle que l'évaluation reste la vôtre. Lisez le résumé, puis n'acceptez l'enregistrement que s'il correspond exactement à votre décision.
 - Utilisez l'outil sur un ordinateur qui vous est réservé, avec un écran que d'autres personnes ne peuvent pas lire.
